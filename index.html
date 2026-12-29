@@ -522,6 +522,23 @@ body.touch #mini {
     bottom: 8px;
   }
 }
+
+#nextGym {
+  position:fixed; z-index:11; top:calc(var(--top) + 62px); right:max(var(--edge),env(safe-area-inset-right));
+  color:#fff; font:700 14px/1 Arial,sans-serif; text-decoration:none; padding:0 15px; min-height:44px;
+  background:#c8182c; border:1px solid #ffffff36; border-radius:12px; box-shadow:0 3px 14px #0004;
+  display:flex; align-items:center; gap:9px; touch-action:manipulation;
+}
+#nextGym b {font-weight:500; color:#ffe8ea; font-size:12px}
+#nextGym:hover {background:#dd2035}
+#nextGym:focus-visible {outline:3px solid white}
+body:has(#set:not([hidden])) #nextGym {display:none}
+@media (max-width:800px),(max-height:515px) {
+  #nextGym {top:calc(var(--top) + 52px);font-size:13px;padding:0 12px}
+  #nextGym b {display:none}
+}
+@media(max-width:600px){#nextGym{top:calc(var(--top) + 104px)}}
+@media(max-height:400px) and (max-width:600px){#nextGym {right:auto;left:var(--edge);top:calc(var(--top) + 114px);min-height:37px}}
 </style><!--
 The MIT License
 
@@ -547,6 +564,7 @@ THE SOFTWARE.
 -->
 </head>
 <body>
+<a id="nextGym" aria-label="Abrir NXT LVL, nuevo gimnasio" href="./nxt-lvl.html"><b>Nuevo gimnasio</b>NXT LVL <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 <canvas id="view" aria-label="Sala tridimensional del Gimnasio Alagón"></canvas>
 <canvas hidden id="plan" aria-label="Plano a escala del gimnasio"></canvas>
 <header>
